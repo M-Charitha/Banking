@@ -1,0 +1,42 @@
+<div class="dashboard-container" *ngIf="customer">
+<header class="header">
+<h1 style="font-size: 40px;">ZigmaBank</h1>
+<div class="welcome">
+    <h3>Welcome, {{ customer.fullName }}</h3></div>
+</header>
+<section>
+<p>Last Login: {{ customer.lastLogin | date:'short' }}</p>
+</section>
+<section class="account-details">
+<h3>Account Details</h3>
+<table>
+<tr>
+<th>Account No</th>
+<th>Branch</th>
+<th>Balance</th>
+<th>Type</th>
+</tr>
+<tr *ngFor="let acc of customer.accounts">
+<td>{{ acc.accountNumber }}</td>
+<td>{{ acc.branchName }}</td>
+<td>{{ acc.balance | currency:'INR' }}</td>
+<td>{{ acc.type }}</td>
+</tr>
+</table>
+</section>
+<section class="update-details">
+<h3>Update Personal Details</h3>
+<form>
+<label>Email:</label>
+<input [(ngModel)]="customer.email" name="email" />
+<label>Phone:</label>
+<input [(ngModel)]="customer.phone" name="phone" />
+<label>Login Password:</label>
+<input type="password" [value]="'********'" disabled />
+</form>
+</section>
+</div>
+<div *ngIf="!customer">
+<p>Loading customer details...</p>
+</div>
+ 
